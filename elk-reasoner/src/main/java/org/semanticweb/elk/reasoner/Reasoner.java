@@ -475,9 +475,11 @@ public class Reasoner extends AbstractReasonerState {
 		// else expand under sub-nodes
 		return Incompleteness.compose(getTaxonomy(), incompleteDirectSubNodes,
 				(taxonomy, subNodes) -> {
+					// the direct sub-nodes and all nodes under them
 					return subNodes.stream()
 							.map(n -> taxonomy.getNode(n.getCanonicalMember()))
-							.flatMap(n -> n.getAllSubNodes().stream())
+							.flatMap(n -> Stream.concat(Stream.of(n),
+									n.getAllSubNodes().stream()))
 							.collect(Collectors.toSet());
 				});
 
@@ -554,9 +556,11 @@ public class Reasoner extends AbstractReasonerState {
 		// else expand under super-nodes
 		return Incompleteness.compose(getTaxonomy(), incompleteSuperNodes,
 				(taxonomy, superNodes) -> {
+					// the direct super-nodes and all nodes over them
 					return superNodes.stream()
 							.map(n -> taxonomy.getNode(n.getCanonicalMember()))
-							.flatMap(n -> n.getAllSuperNodes().stream())
+							.flatMap(n -> Stream.concat(Stream.of(n),
+									n.getAllSuperNodes().stream()))
 							.collect(Collectors.toSet());
 				});
 
