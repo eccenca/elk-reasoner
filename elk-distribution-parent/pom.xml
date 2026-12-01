@@ -39,7 +39,7 @@
 				<plugin>
 					<!-- the plugin for sharing resources among maven modules and projects -->
 					<artifactId>maven-remote-resources-plugin</artifactId>
-					<version>3.1.0</version>
+					<version>3.3.0</version>
 				</plugin>
 				<plugin>
 					<!-- the plugin used to generate the modified plugin versions, such 
