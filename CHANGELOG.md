@@ -4,6 +4,8 @@ Changes of this fork of [ELK](https://github.com/liveontologies/elk-reasoner), r
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
+## [Unreleased]
+
 ## [0.6.1-eccenca.1] 2026-12-01
 
 ### Changed
