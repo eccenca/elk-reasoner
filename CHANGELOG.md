@@ -6,6 +6,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Changed
+
+- Updated libraries: OWLAPI 5.5.1, SLF4J 2.0.20, Logback 1.6.8, Guava 33.8.0-jre, and the build plugins. ELK now needs Java 11 or later (OWLAPI 5.5 and Logback 1.4 and later need it), and building it needs Maven 3.9 or later.
+- Realization is faster with many equivalent classes above an individual: finding the direct types compared each superclass with every equivalent one found before, n^2/2 comparisons per individual for n equivalent classes. One `EquivalentClasses` axiom of 8,000 classes with 100 individuals took 59 seconds to realize, now 0.16 seconds. The results are the same.
+
 ### Fixed
 
 - A class equivalent to an individual (to its nominal) wasn't a type of the individual: the transitive reduction reports such classes as equivalent, not as subsumers, and realization only used the subsumers. With `EquivalentClasses(:C ObjectOneOf(:a))` and `:C SubClassOf :D`, the direct type of `a` was `D` instead of `C`. With `owl:Thing` equivalent to the individual (`SubClassOf(owl:Thing ObjectOneOf(:a))`), the individual got no type at all, and realization failed with "InstanceTaxonomyComputation did not add all individuals to the taxonomy!". On 2,000 random OWL 2 EL ontologies with nominals, 28 failed so; with the fix, none fails, and 83 more give the same results as HermiT. In 0.6.0 already.

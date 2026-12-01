@@ -1,6 +1,6 @@
 # ELK, with fixes
 
-This is a fork of [ELK](https://github.com/liveontologies/elk-reasoner), the OWL 2 EL reasoner, by eccenca GmbH. It fixes bugs that make ELK 0.6.0 give incomplete results or fail, for use in eccenca-reasoner, the reasoner of the Corporate Memory plugin [cmem-plugin-reason](https://github.com/eccenca/cmem-plugin-reason). The fixes are listed in [CHANGELOG.md](CHANGELOG.md). For ELK itself, see the [upstream README](https://github.com/liveontologies/elk-reasoner/blob/main/README.md) and the [project wiki](https://github.com/liveontologies/elk-reasoner/wiki).
+This is a fork of [ELK](https://github.com/liveontologies/elk-reasoner), the OWL 2 EL reasoner, by eccenca GmbH. It fixes bugs that make ELK 0.6.0 give incomplete results or fail, and makes it faster in some cases, for use in eccenca-reasoner, the reasoner of the Corporate Memory plugin [cmem-plugin-reason](https://github.com/eccenca/cmem-plugin-reason). The changes are listed in [CHANGELOG.md](CHANGELOG.md). For ELK itself, see the [upstream README](https://github.com/liveontologies/elk-reasoner/blob/main/README.md) and the [project wiki](https://github.com/liveontologies/elk-reasoner/wiki).
 
 It is based on the `main` branch of liveontologies/elk-reasoner at cc5567878, which is ELK 0.6.0 plus seven later commits. Each fix is meant to be proposed upstream; once all of them are merged and released, this fork is no longer needed.
 
@@ -8,7 +8,8 @@ It is based on the `main` branch of liveontologies/elk-reasoner at cc5567878, wh
 
 - `main`: upstream, unchanged.
 - `fix-*`: one branch per fix, from `main`, with a single commit and a regression test, named after the upstream issue where there is one. These are the branches for pull requests, so they contain nothing specific to this fork.
-- `develop`: `main` with all fix branches merged, plus this README and the changelog. Releases of the fork are built from here.
+- `perf-*` and `update-dependencies`: speed improvements and dependency updates, each on a branch from `main`, merged into `develop` like the fixes.
+- `develop`: `main` with all these branches merged, plus this README and the changelog. Releases of the fork are built from here.
 
 ## Versions
 
