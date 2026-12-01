@@ -23,6 +23,7 @@
 package org.semanticweb.elk.reasoner.taxonomy;
 
 import java.util.Collections;
+import java.util.List;
 
 import org.semanticweb.elk.owl.interfaces.ElkClass;
 import org.semanticweb.elk.owl.interfaces.ElkNamedIndividual;
@@ -142,7 +143,15 @@ public class InstanceTaxonomyComputationFactory
 					.getCreateInstanceNode(Collections
 							.singleton(output.getRoot().getElkEntity()));
 
-			taxonomy_.setCreateDirectTypes(node, output.getDirectSubsumers());
+			/*
+			 * classes equivalent to the individual (to its nominal) are its
+			 * only direct type; the direct subsumers are those of these
+			 * classes
+			 */
+			final List<ElkClass> equivalent = output.getEquivalent();
+			taxonomy_.setCreateDirectTypes(node,
+					equivalent.isEmpty() ? output.getDirectSubsumers()
+							: Collections.singleton(equivalent));
 
 		}
 
