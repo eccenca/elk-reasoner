@@ -118,6 +118,30 @@ public class ComplexClassQueryTest {
 	}
 
 	@Test
+	public void testAllSubAndSuperClassesIncludeDirect() throws ElkException {
+		ElkClass A = objectFactory.getClass(new ElkFullIri(":A"));
+		ElkClass A1 = objectFactory.getClass(new ElkFullIri(":A1"));
+		ElkClass B = objectFactory.getClass(new ElkFullIri(":B"));
+		ElkClass S = objectFactory.getClass(new ElkFullIri(":S"));
+		ElkObjectProperty R = objectFactory
+				.getObjectProperty(new ElkFullIri(":R"));
+		ElkClassExpression queryExpression = objectFactory
+				.getObjectSomeValuesFrom(R, B);
+		loader.add(objectFactory.getSubClassOfAxiom(A, queryExpression))
+				.add(objectFactory.getSubClassOfAxiom(A1, A))
+				.add(objectFactory.getSubClassOfAxiom(queryExpression, S));
+
+		Set<? extends Node<ElkClass>> subClasses = getSubClasses(
+				queryExpression, false);
+		assertTrue(subClasses.stream().anyMatch(node -> node.contains(A)));
+		assertTrue(subClasses.stream().anyMatch(node -> node.contains(A1)));
+
+		Set<? extends Node<ElkClass>> superClasses = getSuperClasses(
+				queryExpression, false);
+		assertTrue(superClasses.stream().anyMatch(node -> node.contains(S)));
+	}
+
+	@Test
 	public void testEquivalentClasses() throws ElkException {
 		// empty ontology, query for conjunction
 		ElkClass A = objectFactory.getClass(new ElkFullIri(":A"));
