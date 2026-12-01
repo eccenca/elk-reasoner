@@ -59,6 +59,7 @@ import org.semanticweb.elk.owlapi.wrapper.ElkDatatypeWrap;
 import org.semanticweb.elk.owlapi.wrapper.ElkEntityWrap;
 import org.semanticweb.elk.owlapi.wrapper.ElkFacetRestrictionWrap;
 import org.semanticweb.elk.owlapi.wrapper.ElkIndividualWrap;
+import org.semanticweb.elk.owlapi.wrapper.ElkIriWrap;
 import org.semanticweb.elk.owlapi.wrapper.ElkLiteralWrap;
 import org.semanticweb.elk.owlapi.wrapper.ElkNamedIndividualWrap;
 import org.semanticweb.elk.owlapi.wrapper.ElkObjectPropertyExpressionWrap;
@@ -254,6 +255,9 @@ public class ElkConverter extends AbstractElkObjectConverter {
 
 	@Override
 	public IRI convert(ElkIri input) {
+		if (input instanceof ElkIriWrap) {
+			return ((ElkIriWrap) input).getOwlIri();
+		}
 		return (IRI) input.accept(this);
 	}
 

@@ -40,6 +40,18 @@ public class ElkFullIri extends ElkIri {
 		this.iri = iri;
 	}
 
+	/**
+	 * For subclasses that compute the IRI string only when it is needed;
+	 * they must override {@link #getFullIriAsString()}
+	 * 
+	 * @param hashCode
+	 *            the hash code of the IRI string
+	 */
+	protected ElkFullIri(int hashCode) {
+		super(hashCode);
+		this.iri = null;
+	}
+
 	public ElkFullIri(ElkPrefix prefix, String localName) {
 		this(prefix.getIri().getFullIriAsString() + localName);
 	}
