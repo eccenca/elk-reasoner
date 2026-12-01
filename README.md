@@ -1,6 +1,6 @@
 # ELK, with fixes
 
-This is a fork of [ELK](https://github.com/liveontologies/elk-reasoner), the OWL 2 EL reasoner, by eccenca GmbH. It fixes bugs that make ELK 0.6.0 give incomplete results or fail, and makes it faster in some cases, for use in eccenca-reasoner, the reasoner of the Corporate Memory plugin [cmem-plugin-reason](https://github.com/eccenca/cmem-plugin-reason). The changes are listed in [CHANGELOG.md](CHANGELOG.md). For ELK itself, see the [upstream README](https://github.com/liveontologies/elk-reasoner/blob/main/README.md) and the [project wiki](https://github.com/liveontologies/elk-reasoner/wiki).
+This is a fork of [ELK](https://github.com/liveontologies/elk-reasoner), the OWL 2 EL reasoner, by eccenca GmbH. It fixes bugs that make ELK 0.6.0 give incomplete results or fail, and makes it faster with transitive properties and property chains, for use in eccenca-reasoner, the reasoner of the Corporate Memory plugin [cmem-plugin-reason](https://github.com/eccenca/cmem-plugin-reason). The changes are listed in [CHANGELOG.md](CHANGELOG.md). For ELK itself, see the [upstream README](https://github.com/liveontologies/elk-reasoner/blob/main/README.md) and the [project wiki](https://github.com/liveontologies/elk-reasoner/wiki).
 
 It is based on the `main` branch of liveontologies/elk-reasoner at cc5567878, which is ELK 0.6.0 plus seven later commits. Each fix is meant to be proposed upstream; once all of them are merged and released, this fork is no longer needed.
 
@@ -30,6 +30,9 @@ ELK is complete only for the parts of OWL 2 EL it supports; for other axioms it 
 - 3,886 random OWL 2 EL ontologies with only what ELK supports completely: the same results on all of them.
 - 1,932 random OWL 2 EL ontologies with nominals, data properties and ranges: the same results, apart from inferences missed where ELK warns.
 - The 107 OWL 2 EL ontologies of the ORE 2015 classification track (up to 2 million axioms): the same results on all of them.
+- All 315 ontologies of the ORE 2015 classification track, against Konclude's hierarchies, and the 315 of the consistency track, against HermiT: no wrong result and no failure; where ELK misses inferences, it warns.
+- Where ELK warns, the same ontologies without the axioms it names: the same results as HermiT on all of them (307 random ontologies and 62 of the ORE 2015 tracks). On ore_ont_1194, where HermiT doesn't finish and Konclude is incomplete, the 171 subsumptions only ELK finds were each confirmed by HermiT from the axioms of an ELK proof.
+- The benchmarks of eccenca-reasoner (pizza, wine, food, up to 200,000 individuals): the same results as ELK 0.6.0, directly and through eccenca-reasoner.
 
 ## Known issues
 
