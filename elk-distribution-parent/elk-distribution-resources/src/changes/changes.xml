@@ -15,6 +15,23 @@ will appear in the produced result.
 		<title>ELK Reasoner Project</title>
 	</properties>
 	<body>
+		<release version="0.6.1-eccenca.1" date="2026-12-01" description="Fork of ELK by eccenca GmbH with fixes and speed-ups, see CHANGELOG.md">
+			<action dev="eccenca" type="fix">
+				A class equivalent to an individual is a direct type of the individual; realization no longer fails when owl:Thing is equivalent to an individual.
+			</action>
+			<action dev="eccenca" type="fix">
+				All sub- and superclasses of a class expression include the direct ones (issue 70).
+			</action>
+			<action dev="eccenca" type="update">
+				Composed links that their destination already has are dropped when they are produced: faster classification with transitive properties and property chains.
+			</action>
+			<action dev="eccenca" type="update">
+				Faster realization with many equivalent classes above an individual, and faster loading through the OWL API.
+			</action>
+			<action dev="eccenca" type="update">
+				Updated OWL API (5.5.1), SLF4J, Logback, Guava, Protege and the build plugins; ELK now needs Java 11 and building it Maven 3.9.
+			</action>
+		</release>
 		<release version="${release.version}" date="${buildDate}" description="Changes since the last release">
 			<action dev="yevgeny" type="fix">
 				Proof explanations should provide proofs for every supported axiom type.				

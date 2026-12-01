@@ -5,7 +5,7 @@
 	<parent>
 		<groupId>io.github.liveontologies</groupId>
 		<artifactId>elk-distribution-parent</artifactId>
-		<version>0.6.1-SNAPSHOT</version>
+		<version>0.6.1-eccenca.1</version>
 	</parent>
 
 	<artifactId>elk-distribution-protege</artifactId>
