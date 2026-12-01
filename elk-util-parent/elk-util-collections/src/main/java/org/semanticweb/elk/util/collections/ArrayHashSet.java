@@ -121,6 +121,20 @@ public class ArrayHashSet<E> extends AbstractSet<E> implements Set<E>,
 		this.data = newData;
 	}
 
+	/**
+	 * Checks whether this set contains the given element; unlike
+	 * {@link #contains(Object)}, this may be called while another thread adds
+	 * elements. A {@code true} answer is always right; {@code false} may also
+	 * mean that the element was added meanwhile.
+	 * 
+	 * @param o
+	 *            the element to look for
+	 * @return {@code true} if the set contains the element
+	 */
+	public boolean containsWhileAdding(Object o) {
+		return LinearProbing.findPositionOnce(data, o) >= 0;
+	}
+
 	@Override
 	public boolean contains(Object o) {
 		if (o == null)

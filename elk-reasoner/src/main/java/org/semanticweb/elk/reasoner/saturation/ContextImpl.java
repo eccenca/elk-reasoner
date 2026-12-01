@@ -198,6 +198,36 @@ public class ContextImpl implements ExtendedContext {
 	}
 
 	@Override
+	public boolean storesBackwardLink(IndexedObjectProperty relation,
+			IndexedContextRoot source) {
+		if (source == root_) {
+			// reflexive links are not checked
+			return false;
+		}
+		try {
+			// the map and the sets of sub-contexts are read while another
+			// worker may add to them: they only grow during additions, so a
+			// link that is found is there
+			Map<IndexedObjectProperty, SubContext> subContexts = subContextsByObjectProperty_;
+			if (!(subContexts instanceof ArrayHashMap)) {
+				return false;
+			}
+			SubContext subContext = ((ArrayHashMap<IndexedObjectProperty, SubContext>) subContexts)
+					.getWhileAdding(relation);
+			if (subContext == null) {
+				return false;
+			}
+			Set<IndexedContextRoot> linkedRoots = subContext.getLinkedRoots();
+			return linkedRoots instanceof ArrayHashSet
+					&& ((ArrayHashSet<IndexedContextRoot>) linkedRoots)
+							.containsWhileAdding(source);
+		} catch (RuntimeException e) {
+			// a structure seen while it was being initialized
+			return false;
+		}
+	}
+
+	@Override
 	public boolean addToDo(ClassInference inference) {
 		return toDo_.push(inference);
 	}

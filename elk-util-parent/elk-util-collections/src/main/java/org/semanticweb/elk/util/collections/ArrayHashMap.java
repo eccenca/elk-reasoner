@@ -111,6 +111,29 @@ public class ArrayHashMap<K, V> extends AbstractMap<K, V> implements Map<K, V> {
 		return false;
 	}
 
+	/**
+	 * Returns the value of the given key; unlike {@link #get(Object)}, this
+	 * may be called while another thread adds entries. A value that is
+	 * returned is right; {@code null} may also mean that the entry was added
+	 * meanwhile.
+	 * 
+	 * @param key
+	 *            the key to look for
+	 * @return the value of the key or {@code null}
+	 */
+	public V getWhileAdding(Object key) {
+		K[] k;
+		V[] v;
+		for (;;) {
+			k = this.keys;
+			v = this.values;
+			if (k.length == v.length)
+				break;
+		}
+		int pos = LinearProbing.findPositionOnce(k, key);
+		return pos < 0 ? null : v[pos];
+	}
+
 	@Override
 	public V get(Object key) {
 		if (key == null)
