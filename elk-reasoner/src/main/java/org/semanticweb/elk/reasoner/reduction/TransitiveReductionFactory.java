@@ -428,10 +428,17 @@ public class TransitiveReductionFactory<R extends IndexedClassExpression, J exte
 							 */
 							iteratorPrunedSubsumers.remove();
 						}
-					} else if (prunedSubsumerSubsumers.contains(candidate)
-							&& candidateSubsumersSize != prunedSubsumerSubsumers
-									.size()) {
-						/* pruned subsumer strictly subsumes the candidate */
+					} else if (prunedSubsumerSubsumers.contains(candidate)) {
+						if (candidateSubsumersSize == prunedSubsumerSubsumers
+								.size()) {
+							/* candidate equivalent to the pruned subsumer */
+							state.addPrunedEquivalent(prunedSubsumer,
+									candidate);
+						}
+						/*
+						 * otherwise pruned subsumer strictly subsumes the
+						 * candidate
+						 */
 						return;
 					}
 				}
@@ -451,6 +458,10 @@ public class TransitiveReductionFactory<R extends IndexedClassExpression, J exte
 							.size()) {
 						/* candidate strictly subsumes the pruned subsumer */
 						state.prunedSubsumers.remove(prunedSubsumer);
+					} else {
+						/* candidate equivalent to the pruned subsumer */
+						state.addPrunedEquivalent(prunedSubsumer, candidate);
+						return;
 					}
 				}
 			}
@@ -575,6 +586,11 @@ public class TransitiveReductionFactory<R extends IndexedClassExpression, J exte
 							}
 						}
 					}
+				}
+				List<ElkClass> prunedEquivalent = state
+						.getPrunedEquivalent(candidate);
+				if (prunedEquivalent != null) {
+					candidateEquivalent.addAll(prunedEquivalent);
 				}
 				output.directSubsumers.add(candidateEquivalent);
 				if (LOGGER_.isTraceEnabled()) {

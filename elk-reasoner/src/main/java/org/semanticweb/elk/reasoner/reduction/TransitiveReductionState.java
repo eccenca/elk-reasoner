@@ -23,8 +23,10 @@
 package org.semanticweb.elk.reasoner.reduction;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import org.semanticweb.elk.owl.interfaces.ElkClass;
@@ -72,6 +74,14 @@ class TransitiveReductionState<R extends IndexedClassExpression, J extends Trans
 	final Set<IndexedClass> prunedSubsumers;
 
 	/**
+	 * Subsumers equivalent to one of the pruned subsumers: only one of each
+	 * group of equivalent subsumers is a pruned subsumer, so that each new
+	 * subsumer is compared with one class of the group instead of all of them;
+	 * the others are kept here for the output. Created when needed.
+	 */
+	private Map<IndexedClass, List<ElkClass>> prunedEquivalent_ = null;
+
+	/**
 	 * Constructing the state for the initiator job. It is required that the
 	 * saturation is already computed for the root of the initiator job.
 	 * 
@@ -86,6 +96,32 @@ class TransitiveReductionState<R extends IndexedClassExpression, J extends Trans
 				initiatorJob.getInput()).getComposedSubsumers();
 		this.subsumerIterator = subsumers.iterator();
 		this.subsumerCount = subsumers.size();
+	}
+
+	/**
+	 * Records a subsumer equivalent to a pruned subsumer
+	 * 
+	 * @param prunedSubsumer
+	 * @param equivalent
+	 */
+	void addPrunedEquivalent(IndexedClass prunedSubsumer,
+			IndexedClass equivalent) {
+		if (prunedEquivalent_ == null) {
+			prunedEquivalent_ = new HashMap<>(4);
+		}
+		prunedEquivalent_
+				.computeIfAbsent(prunedSubsumer, k -> new ArrayList<>(1))
+				.add(equivalent.getElkEntity());
+	}
+
+	/**
+	 * @param prunedSubsumer
+	 * @return the subsumers recorded as equivalent to the pruned subsumer, or
+	 *         {@code null} if there are none
+	 */
+	List<ElkClass> getPrunedEquivalent(IndexedClass prunedSubsumer) {
+		return prunedEquivalent_ == null ? null
+				: prunedEquivalent_.get(prunedSubsumer);
 	}
 
 }
