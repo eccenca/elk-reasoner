@@ -23,6 +23,8 @@ package org.semanticweb.elk.reasoner.saturation.context;
  */
 
 import org.semanticweb.elk.reasoner.indexing.model.IndexedClassExpression;
+import org.semanticweb.elk.reasoner.indexing.model.IndexedContextRoot;
+import org.semanticweb.elk.reasoner.indexing.model.IndexedObjectProperty;
 import org.semanticweb.elk.reasoner.saturation.conclusions.model.ClassConclusion;
 import org.semanticweb.elk.reasoner.saturation.conclusions.model.SubClassConclusion;
 import org.semanticweb.elk.reasoner.saturation.inferences.ClassInference;
@@ -100,5 +102,23 @@ public interface Context extends ClassConclusionSet, ContextPremises {
 	boolean isSaturated();
 
 	boolean isInitialized();
+
+	/**
+	 * Checks whether this {@link Context} stores the backward link with the
+	 * given relation and source; unlike
+	 * {@link #containsConclusion(ClassConclusion)}, this may be called while
+	 * another worker adds conclusions to this {@link Context}. A {@code true}
+	 * answer is always right; {@code false} may also mean that the link could
+	 * not be checked.
+	 * 
+	 * @param relation
+	 * @param source
+	 * @return {@code true} if the backward link is stored in this
+	 *         {@link Context}
+	 */
+	default boolean storesBackwardLink(IndexedObjectProperty relation,
+			IndexedContextRoot source) {
+		return false;
+	}
 
 }

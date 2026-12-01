@@ -33,6 +33,7 @@ import org.semanticweb.elk.reasoner.saturation.conclusions.model.ForwardLink;
 import org.semanticweb.elk.reasoner.saturation.context.Context;
 import org.semanticweb.elk.reasoner.saturation.context.ContextPremises;
 import org.semanticweb.elk.reasoner.saturation.rules.ClassInferenceProducer;
+import org.semanticweb.elk.util.collections.ArrayHashSet;
 import org.semanticweb.elk.util.collections.HashSetMultimap;
 import org.semanticweb.elk.util.collections.LazySetIntersection;
 import org.semanticweb.elk.util.collections.Multimap;
@@ -89,6 +90,37 @@ public class BackwardLinkChainFromBackwardLinkRule
 	 *         stored in the {@link Context} is modified as a result of this
 	 *         operation
 	 */
+	/**
+	 * Checks whether the given {@link Context} stores the forward link with the
+	 * given chain and target; this may be called while another worker adds
+	 * conclusions to the {@link Context}. A {@code true} answer is always
+	 * right; {@code false} may also mean that the link could not be checked.
+	 * 
+	 * @param context
+	 * @param chain
+	 * @param target
+	 * @return {@code true} if the forward link is stored in the context
+	 */
+	public static boolean storesForwardLink(Context context,
+			IndexedPropertyChain chain, IndexedContextRoot target) {
+		try {
+			BackwardLinkChainFromBackwardLinkRule rule = context
+					.getBackwardLinkRuleChain().find(MATCHER_);
+			if (rule == null
+					|| !(rule.forwardLinksByObjectProperty_ instanceof HashSetMultimap)) {
+				return false;
+			}
+			Collection<IndexedContextRoot> targets = ((HashSetMultimap<IndexedPropertyChain, IndexedContextRoot>) rule.forwardLinksByObjectProperty_)
+					.getWhileAdding(chain);
+			return targets instanceof ArrayHashSet
+					&& ((ArrayHashSet<IndexedContextRoot>) targets)
+							.containsWhileAdding(target);
+		} catch (RuntimeException e) {
+			// a structure seen while it was being initialized
+			return false;
+		}
+	}
+
 	public static boolean addRuleFor(ForwardLink link, Context context) {
 		BackwardLinkChainFromBackwardLinkRule rule = context
 				.getBackwardLinkRuleChain().getCreate(MATCHER_, FACTORY_);

@@ -113,6 +113,33 @@ class LinearProbing {
 		return o.hashCode() & (length - 1);
 	}
 
+	/**
+	 * Checks whether the given object occurs in the table, scanning it at most
+	 * once, so that it terminates even if another thread fills the table
+	 * meanwhile: a table seen while it is full and not yet enlarged has no
+	 * {@code null} at which {@link #getPosition(Object[], Object)} would stop.
+	 * 
+	 * @param d
+	 *            the table
+	 * @param o
+	 *            the object to look for
+	 * @return the position of the object in the table, or {@code -1} if it
+	 *         was not found
+	 */
+	static <E> int findPositionOnce(E[] d, Object o) {
+		int i = getIndex(o, d.length);
+		for (int n = d.length; n > 0; n--) {
+			Object probe = d[i];
+			if (probe == null)
+				return -1;
+			if (o.equals(probe))
+				return i;
+			if (++i == d.length)
+				i = 0;
+		}
+		return -1;
+	}
+
 	static <E> int getPosition(E[] d, Object o) {
 		int i = getIndex(o, d.length);
 		for (;;) {

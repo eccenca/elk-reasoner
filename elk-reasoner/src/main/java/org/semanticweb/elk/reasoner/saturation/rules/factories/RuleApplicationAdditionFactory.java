@@ -23,12 +23,15 @@
 package org.semanticweb.elk.reasoner.saturation.rules.factories;
 
 import org.semanticweb.elk.Reference;
+import org.semanticweb.elk.reasoner.saturation.ContextCreationListener;
+import org.semanticweb.elk.reasoner.saturation.ContextModificationListener;
 import org.semanticweb.elk.reasoner.saturation.SaturationState;
 import org.semanticweb.elk.reasoner.saturation.SaturationStateWriter;
 import org.semanticweb.elk.reasoner.saturation.SaturationStatistics;
 import org.semanticweb.elk.reasoner.saturation.SaturationUtils;
 import org.semanticweb.elk.reasoner.saturation.conclusions.classes.ClassConclusionTracingContextNotSaturatedCheckingVisitor;
 import org.semanticweb.elk.reasoner.saturation.conclusions.classes.ContextInitializingClassConclusionInsertionVisitor;
+import org.semanticweb.elk.reasoner.saturation.conclusions.classes.DummyClassConclusionVisitor;
 import org.semanticweb.elk.reasoner.saturation.conclusions.classes.RuleApplicationClassConclusionVisitor;
 import org.semanticweb.elk.reasoner.saturation.conclusions.model.ClassConclusion;
 import org.semanticweb.elk.reasoner.saturation.context.Context;
@@ -63,12 +66,37 @@ public class RuleApplicationAdditionFactory<I extends RuleApplicationInput>
 		super(interrupter, saturationState);
 	}
 
+	/**
+	 * whether conclusions are checked to come from contexts that are not
+	 * saturated (with assertions enabled, as in tests)
+	 */
+	private static final boolean CHECK_SOURCES_NOT_SATURATED_ = RuleApplicationAdditionFactory.class
+			.desiredAssertionStatus();
+
 	protected ClassConclusion.Visitor<Boolean> getPreInsertionHook(
 			Reference<Context> activeContext) {
+		if (!CHECK_SOURCES_NOT_SATURATED_) {
+			return DUMMY_HOOK_;
+		}
 		// check that the source of the conclusion is
 		// not saturated (debugging)
 		return new ClassConclusionTracingContextNotSaturatedCheckingVisitor(
 				activeContext, getSaturationState());
+	}
+
+	private static final ClassConclusion.Visitor<Boolean> DUMMY_HOOK_ = new DummyClassConclusionVisitor<Boolean>() {
+		@Override
+		protected Boolean defaultVisit(ClassConclusion conclusion) {
+			return true;
+		}
+	};
+
+	@Override
+	SaturationStateWriter<? extends Context> getBaseWriter(
+			ContextCreationListener creationListener,
+			ContextModificationListener modificationListener) {
+		return new KnownLinkSkippingWriter<Context>(
+				super.getBaseWriter(creationListener, modificationListener));
 	}
 
 	@Override
