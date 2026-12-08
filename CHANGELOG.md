@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+### Added
+
+- `Taskfile.yaml` for the local build: `task build` builds the jars and the distribution archives without running the tests, `task test` runs the test suite, and `task check` does both; `task version` and `task release-notes` print the version and the section of this changelog that belongs to it. `task` alone lists them. It needs [Task](https://taskfile.dev/), Java 25 (the Java version of the environment this reasoner runs in) and Maven 3.9 or later.
+- A GitHub Actions pipeline that runs `task check` on every push to `develop` and on every pull request, and keeps the jars and archives of the run for 90 days. A tag `v<version>` publishes the artifacts to the GitHub package registry of this repository and creates a release whose notes are the section of this changelog of that version, with the distribution archives attached. The tests are not repeated when the build of the same commit is already green; when the commit and the tag are pushed together, the release waits for that build.
+
+### Changed
+
+- The artifacts are published to the GitHub package registry of this repository (`https://maven.pkg.github.com/eccenca/elk-reasoner`) instead of the Sonatype OSS repository, which has been shut down. Resolving them needs a token with the `read:packages` scope. The `nexus-staging-maven-plugin`, which deployed to that repository, is removed.
+- The javadoc jars are attached to every build, not only to one that stages a release: that execution was in the `release` profile, together with the GPG signing that Maven Central required, and the published artifacts should have them. The javadoc is generated with `doclint` off, because the javadoc of ELK does not pass its checks (`heading used out of sequence` in `CapacityBalancingEvictor`, among others) and they would fail every build.
+- The Taskfile leaves out the two modules of the Protege plug-in, `elk-protege` and `elk-distribution-protege`, which eccenca does not use. Their build is also the only one that rewrites files that are in git, `p5.update.properties` and `p5.version-info.txt`. Removing `MVN_PROJECTS` from the Taskfile builds them again.
+
+### Removed
+
+- `.travis.yml`, `.appveyor.yml` and `.ci-settings.xml`: neither Travis nor AppVeyor builds this fork, both deployed to the Sonatype OSS repository, and the pipeline above replaces them.
+
 ## [0.6.1-eccenca.1] 2026-12-01
 
 ### Changed
