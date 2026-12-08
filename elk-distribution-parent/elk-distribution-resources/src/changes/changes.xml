@@ -15,6 +15,11 @@ will appear in the produced result.
 		<title>ELK Reasoner Project</title>
 	</properties>
 	<body>
+		<release version="0.6.1-eccenca.2" date="2026-12-08" description="Fork of ELK by eccenca GmbH with fixes and speed-ups, see CHANGELOG.md">
+			<action dev="eccenca" type="update">
+				The build runs through Task and a GitHub Actions pipeline, which publishes the artifacts to the GitHub package registry of the repository.
+			</action>
+		</release>
 		<release version="0.6.1-eccenca.1" date="2026-12-01" description="Fork of ELK by eccenca GmbH with fixes and speed-ups, see CHANGELOG.md">
 			<action dev="eccenca" type="fix">
 				A class equivalent to an individual is a direct type of the individual; realization no longer fails when owl:Thing is equivalent to an individual.

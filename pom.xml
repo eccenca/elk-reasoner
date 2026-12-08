@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>io.github.liveontologies</groupId>
 	<artifactId>elk-parent</artifactId>
-	<version>0.6.1-eccenca.1</version>
+	<version>0.6.1-eccenca.2</version>
 	<packaging>pom</packaging>
 
 	<name>ELK Reasoner</name>
@@ -107,11 +107,19 @@
 		</plugins>
 	</reporting>
 
+	<!-- This fork is published to the GitHub package registry of its repository;
+		reading from it needs a token with the read:packages scope. -->
 	<distributionManagement>
-		<downloadUrl>https://github.com/liveontologies/${project.artifactId}/releases</downloadUrl>
+		<downloadUrl>https://github.com/eccenca/elk-reasoner/releases</downloadUrl>
+		<repository>
+			<id>github</id>
+			<name>GitHub Packages</name>
+			<url>https://maven.pkg.github.com/eccenca/elk-reasoner</url>
+		</repository>
 		<snapshotRepository>
-			<id>ossrh-snapshots</id>
-			<url>https://s01.oss.sonatype.org/content/repositories/snapshots</url>
+			<id>github</id>
+			<name>GitHub Packages</name>
+			<url>https://maven.pkg.github.com/eccenca/elk-reasoner</url>
 		</snapshotRepository>
 	</distributionManagement>
 
@@ -200,6 +208,11 @@
 				<plugin>
 					<artifactId>maven-javadoc-plugin</artifactId>
 					<version>3.12.0</version>
+					<configuration>
+						<!-- the javadoc of ELK does not pass the checks of doclint, which
+							fail the build since it is generated in every build -->
+						<doclint>none</doclint>
+					</configuration>
 				</plugin>
 				<plugin>
 					<artifactId>maven-source-plugin</artifactId>
@@ -279,6 +292,22 @@
 					</execution>
 				</executions>
 			</plugin>
+			<!-- the javadoc jars are attached to every build, so that they are published -->
+			<plugin>
+				<artifactId>maven-javadoc-plugin</artifactId>
+				<executions>
+					<execution>
+						<id>attach-javadocs</id>
+						<goals>
+							<goal>jar</goal>
+						</goals>
+						<configuration>
+							<maxmemory>512m</maxmemory>
+							<minmemory>128m</minmemory>
+						</configuration>
+					</execution>
+				</executions>
+			</plugin>
 			<!-- ensure the required java version is used -->
 			<plugin>
 				<artifactId>maven-compiler-plugin</artifactId>
@@ -304,18 +333,6 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-enforcer-plugin</artifactId>
-			</plugin>
-			<!-- deploying snapshots to sonatype and releases to maven central -->
-			<plugin>
-				<groupId>org.sonatype.plugins</groupId>
-				<artifactId>nexus-staging-maven-plugin</artifactId>
-				<version>1.7.0</version>
-				<extensions>true</extensions>
-				<configuration>
-					<serverId>ossrh</serverId>
-					<nexusUrl>https://s01.oss.sonatype.org/</nexusUrl>
-					<autoReleaseAfterClose>false</autoReleaseAfterClose>
-				</configuration>
 			</plugin>
 		</plugins>
 	</build>
@@ -358,22 +375,6 @@
 								<goals>
 									<goal>sign</goal>
 								</goals>
-							</execution>
-						</executions>
-					</plugin>
-					<!-- generate javadocs, required by maven central -->
-					<plugin>
-						<artifactId>maven-javadoc-plugin</artifactId>
-						<executions>
-							<execution>
-								<id>attach-javadocs</id>
-								<goals>
-									<goal>jar</goal>
-								</goals>
-								<configuration>
-									<maxmemory>512m</maxmemory>
-									<minmemory>128m</minmemory>
-								</configuration>
 							</execution>
 						</executions>
 					</plugin>
